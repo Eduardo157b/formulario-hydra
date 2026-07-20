@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYDRA - Formulário de Admissão Nível Avançado</title>
+    <style>
+        :root {
+            --bg-color: #090612;
+            --panel-color: #140e28;
+            --input-color: #090514;
+            --text-color: #ffffff;
+            --accent-color: #9b5de5;
+            --border-color: #321e53;
+            --neon-glow: 0 0 10px #9b5de5, 0 0 20px #9b5de5;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .timer-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #090514;
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 10px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(155, 93, 229, 0.3);
+            z-index: 1000;
+        }
+        .timer-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a29bfe;
+        }
+        .timer-display {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-shadow: var(--neon-glow);
+            margin: 2px 0;
+        }
+
+        .form-container {
+            background-color: var(--panel-color);
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 750px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 5px 0;
+            font-size: 38px;
+            letter-spacing: 4px;
+            color: var(--accent-color);
+            text-shadow: var(--neon-glow);
+            font-weight: 900;
+        }
+
+        .section-title {
+            font-size: 18px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            color: #d6b4fc;
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        .input-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+        label {
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #bfa3ff;
+            line-height: 1.4;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--input-color);
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+            line-height: 1.3;
+        }
+        .option-item:hover {
+            border-color: #6c40b5;
+        }
+        .option-item input[type="radio"] {
+            accent-color: var(--accent-color);
+            cursor: pointer;
+        }
+
+        input[type="text"], input[type="number"], input[type="date"], textarea {
+            background-color: var(--input-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 30px;
+            text-transform: uppercase;
+        }
+        button:hover { background-color: #8044cd; }
+    </style>
+</head>
+<body>
+
+    <div class="timer-box">
+        <div class="timer-title">⏱️ Tempo Restante</div>
+        <div class="timer-display" id="timer">08:00</div>
+    </div>
+
+    <div class="form-container">
+        <div class="header">
+            <h1>HYDRA</h1>
+            <p>Formulário de Admissão • Teste Avançado</p>
+        </div>
+
+        <form id="recrutamentoForm">
+            <!-- SEÇÃO 1 -->
+            <div class="section-title">🔮 Informações Pessoais</div>
+            <div class="row">
+                <div class="input-group">
+                    <label>Nome do Personagem *</label>
+                    <input type="text" id="nome" placeholder="Ex: Ivan Petrov" required>
+                </div>
+                <div class="input-group">
+                    <label>Data de Nascimento *</label>
+                    <input type="date" id="nascimento" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="input-group">
+                    <label>Idade Real *</label>
+                    <input type="number" id="idade" required>
+                </div>
+                <div class="input-group">
+                    <label>ID / RG *</label>
+                    <input type="number" id="game_id" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="input-group">
+                    <label>Level *</label>
+                    <input type="number" id="level" required>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 2: PROVA AUTOMÁTICA -->
+            <div class="section-title">📜 Questões Avançadas (Máximo 2 erros permitidos)</div>
+
+            <!-- Q1: OOC -->
+            <div class="input-group">
+                <label>1. O que significa o conceito OOC (Out Of Character)?</label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="q_ooc" value="A" required> A) Fazer ações fora da lei dentro do servidor.</label>
+                    <label class="option-item"><input type="radio" name="q_ooc" value="B"> B) Tudo o que acontece fora do personagem, a vida real.</label>
+                    <label class="option-item"><input type="radio" name="q_ooc" value="C"> C) Executar comandos mecânicos do jogo.</label>
+                </div>
+            </div>
+
+            <!-- Q2: PG -->
+            <div class="input-group">
+                <label>2. Qual das opções abaixo é um exemplo claro de PG (Power Gaming)?</label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="q_pg" value="A" required> A) Capotar um carro a 200km/h, cair em pé e continuar correndo sem interpretar os ferimentos.</label>
+                    <label class="option-item"><input type="radio" name="q_pg" value="B"> B) Assaltar uma loja com mais dois amigos armados.</label>
+                    <label class="option-item"><input type="radio" name="q_pg" value="C"> C) Chamar a polícia pelo celular após ser roubado.</label>
+                </div>
+            </div>
+
+            <!-- Q3: Meta -->
+            <div class="input-group">
+                <label>3. O que define a infração de Metagaming (Meta)?</label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="q_meta" value="A" required> A) Conversar usando o chat de voz com pessoas da sua própria facção.</label>
+                    <label class="option-item"><input type="radio" name="q_meta" value="B"> B) Utilizar informações obtidas fora do jogo (como lives ou Discord) para benefício do seu personagem em RP.</label>
+                    <label class="option-item"><input type="radio" name="q_meta" value="C"> C) Fazer alianças com outras organizações criminosas dentro do jogo.</label>
+                </div>
+            </div>
+
+            <!-- Q4: VDM -->
+            <div class="input-group">
+                <label>4. O que configura a regra VDM (Vehicle Deathmatch)?</label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="q_vdm" value="A" required> A) Usar um veículo automotor propositalmente como arma para atropelar ou matar alguém sem motivo RP.</label>
+                    <label class="option-item"><input type="radio" name="q_vdm" value="B"> B) Fugir da polícia utilizando uma moto de alta cilindrada.</label>
+                    <label class="option-item"><input type="radio" name="q_vdm" value="C"> C) Danificar o motor do próprio veículo por bater em postes.</label>
+                </div>
+            </div>
+
+            <!-- Q5: RDM -->
+            <div class="input-group">
+                <label>5. Qual das situações caracteriza RDM (Random Deathmatch)?</label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="q_rdm" value="A" required> A) Iniciar um tiroteio contra rivais após uma cobrança de território ativa.</label>
+                    <label class="option-item"><input type="radio" name="q_rdm" value="B"> B) Matar ou agredir outro jogador do nada, sem nenhum diálogo ou motivo de história que justifique.</label>
+                    <label class="option-item"><input type="radio" name="q_rdm" value="C"> C) Atirar em pneus de criminosos durante uma perseguição policial.</label>
+                </div>
+            </div>
+
+            <!-- Q6: CL -->
+            <div class="input-group">
+                <label>6. O que significa cometer CL (Combat Logging)?</label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="q_cl" value="A" required> A) Deslogar ou fechar o jogo propositalmente no meio de uma ação (combate, abordagem, sequestro) para não perder itens ou ser preso.</label>
+                    <label class="option-item"><input type="radio" name="q_cl" value="B"> B) Esconder-se atrás de paredes durante uma troca de tiros intensa.</label>
+                    <label class="option-item"><input type="radio" name="q_cl" value="C"> C) Registrar logs de combate no fórum ou painel do servidor.</label>
+                </div>
+            </div>
+
+            <!-- Q7: Fear RP -->
+            <div class="input-group">
+                <label>7. [AVANÇADO] Você está rendido por 2 indivíduos armados apontando para você a 1 metro de distância. Sua arma está na cintura. Qual atitude é considerada quebra de Amor à Vida (Fear RP)?</label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="q_fear" value="A" required> A) Levantar as mãos, cooperar com os assaltantes e entregar os pertences pedindo para não morrer.</label>
+                    <label class="option-item"><input type="radio" name="q_fear" value="B"> B) Puxar a arma rapidamente e tentar matar os dois antes que eles atirem, confiando na sua mira.</label>
+                    <label class="option-item"><input type="radio" name="q_fear" value="C"> C) Tentar negociar calmo e avisar que a facção HYDRA vai atrás deles depois.</label>
+                </div>
+            </div>
+
+            <!-- Q8: Suicide RP -->
+            <div class="input-group">
+                <label>8. [AVANÇADO] O que é proibido em relação à regra de "Suicide RP" ou forçar a morte do personagem durante abordagens?</label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="q_suicide" value="A" required> A) Aceitar o tratamento médico no hospital após finalizar a ação.</label>
+                    <label class="option-item"><input type="radio" name="q_suicide" value="B"> B) Se jogar intencionalmente de uma ponte ou penhasco para morrer e "dar respawn" no hospital só para evitar ser preso ou revistado.</label>
+                    <label class="option-item"><input type="radio" name="q_suicide" value="C"> C) Negociar a rendição em troca da própria vida com a Polícia.</label>
+                </div>
+            </div>
+
+            <!-- Q9: Drive-by -->
+            <div class="input-group">
+                <label>9. [AVANÇADO] Durante um confronto de veículos (Perseguição/Drive-by), qual conduta fere as diretrizes básicas de combate equilibrado?</label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="q_driveby" value="A" required> A) O motorista atirar enquanto pilota o veículo sem dar prioridade ao controle do carro e à segurança do RP.</label>
+                    <label class="option-item"><input type="radio" name="q_driveby" value="B"> B) Os passageiros do banco de trás colocarem o corpo para fora e atirarem nos pneus do carro de trás.</label>
+                    <label class="option-item"><input type="radio" name="q_driveby" value="C"> C) Parar o veículo em um local estratégico para desembarcar e dar cobertura aos aliados.</label>
+                </div>
+            </div>
+
+            <!-- Q10: Dark RP -->
+            <div class="input-group">
+                <label>10. [AVANÇADO] A HYDRA é uma Organização Criminosa. O que é ESTRITAMENTE PROIBIDO fazer no RP, mesmo interpretando um criminoso mau?</label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="q_dark" value="A" required> A) Cobrar taxa de proteção de comerciantes locais.</label>
+                    <label class="option-item"><input type="radio" name="q_dark" value="B"> B) Praticar atos de assédio, racismo, homofobia, tortura extrema não autorizada (Dark RP) ou apologia a crimes graves reais.</label>
+                    <label class="option-item"><input type="radio" name="q_dark" value="C"> C) Sequestrar membros de facções rivais para exigir resgate em dinheiro.</label>
+                </div>
+            </div>
+
+            <!-- Q11: Cop Baiting -->
+            <div class="input-group">
+                <label>11. [AVANÇADO] O que caracteriza a infração de "Cop Baiting"?</label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="q_copbait" value="A" required> A) Provocar policiais propositalmente (buzinar na frente do DP, dar giros de pneu ou empinar moto do lado da viatura) sem motivo RP só para iniciar perseguição.</label>
+                    <label class="option-item"><input type="radio" name="q_copbait" value="B"> B) Reagir com armas de fogo quando a polícia descobre o cativeiro de um sequestro.</label>
+                    <label class="option-item"><input type="radio" name="q_copbait" value="C"> C) Fugir da polícia quando você está transportando drogas no porta-malas.</label>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 3: RESPOSTAS EM TEXTO -->
+            <div class="section-title">⚔️ Situações Discursivas (Avaliado pela Staff)</div>
+            <div class="input-group">
+                <label>"Você está saindo do banco e três homens armados rendem você. Você está com uma submetralhadora na mochila. O que você faz?" *</label>
+                <textarea id="xx" rows="3" required></textarea>
+            </div>
+
+            <button type="submit" id="btnEnviar">Enviar para a HYDRA</button>
+        </form>
+    </div>
+
+    <script>
+        // WEBHOOK CONFIGURADO DIRETO PARA O SEU CANAL
+        const WEBHOOK_RESULTADOS = "https://discord.com/api/webhooks/1528587395920826398/mo3UMcaC8UgqU3R9o3DMsl7MRMg8cRanUtWJcGRtH1mWB0kfELkOJyNGRlMzIvLNWhFI";
+
+        // GABARITO OFICIAL (11 QUESTÕES)
+        const gabarito = {
+            q_ooc: "B",
+            q_pg: "A",
+            q_meta: "B",
+            q_vdm: "A",
+            q_rdm: "B",
+            q_cl: "A",
+            q_fear: "B",
+            q_suicide: "B",
+            q_driveby: "A",
+            q_dark: "B",
+            q_copbait: "A"
+        };
+
+        // CRONÔMETRO (8 MINUTOS)
+        let tempoEmSegundos = 8 * 60;
+        const displayStatus = document.getElementById('timer');
+        const cronometro = setInterval(() => {
+            let min = Math.floor(tempoEmSegundos / 60);
+            let seg = tempoEmSegundos % 60;
+            displayStatus.textContent = `${min < 10 ? '0'+min : min}:${seg < 10 ? '0'+seg : seg}`;
+            if (--tempoEmSegundos < 0) { clearInterval(cronometro); window.location.reload(); }
+        }, 1000);
+
+        // ENVIO DO FORMULÁRIO
+        document.getElementById('recrutamentoForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            clearInterval(cronometro);
+            const botao = document.getElementById('btnEnviar');
+            botao.disabled = true;
+            botao.innerText = "Enviando...";
+
+            // CONTAGEM DE ERROS AUTOMÁTICA
+            let erros = 0;
+            for (let questao in gabarito) {
+                const marcada = document.querySelector(`input[name="${questao}"]:checked`).value;
+                if (marcada !== gabarito[questao]) {
+                    erros++;
+                }
+            }
+
+            const nome = document.getElementById('nome').value;
+            const gameId = document.getElementById('game_id').value;
+            const idade = document.getElementById('idade').value;
+            const level = document.getElementById('level').value;
+            const sit1 = document.getElementById('xx').value;
+
+            // STATUS DE APROVAÇÃO (Máximo 2 erros)
+            const foiAprovado = erros < 3;
+            const tituloEmbed = foiAprovado
+                ? "🟢 HYDRA - CANDIDATO APROVADO NO FORMULÁRIO"
+                : "🔴 HYDRA - CANDIDATO REPROVADO NO FORMULÁRIO";
+            const corEmbed = foiAprovado ? 10181605 : 15548997; // Roxa se aprovado, Vermelha se reprovado
+
+            // FORMATO DA MENSAGEM NO DISCORD
+            const mensagemDiscord = {
+                embeds: [{
+                    title: tituloEmbed,
+                    color: corEmbed,
+                    fields: [
+                        { name: "👤 Personagem", value: nome, inline: true },
+                        { name: "🆔 ID / RG", value: gameId, inline: true },
+                        { name: "🎂 Idade Real", value: idade, inline: true },
+                        { name: "⭐ Level", value: level, inline: true },
+                        { name: "📊 Desempenho", value: `${11 - erros}/11 acertos (${erros} erro(s))`, inline: true },
+                        { name: "📝 Situação Prática (Assalto)", value: sit1 }
+                    ],
+                    footer: { text: "Sistema de Admissão HYDRA" },
+                    timestamp: new Date()
+                }]
+            };
+
+            try {
+                // MANDA PARA O DISCORD INDEPENDENTE DE TER PASSADO OU NÃO
+                await fetch(WEBHOOK_RESULTADOS, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(mensagemDiscord)
+                });
+
+                // MENSAGEM NA TELA PARA O USUÁRIO
+                if (foiAprovado) {
+                    alert(`🎉 Parabéns! Você passou na prova avançada com apenas ${erros} erro(s)! Suas respostas foram enviadas para a Staff.`);
+                } else {
+                    alert(`❌ REPROVADO! Você cometeu ${erros} erros em 11 questões (limite máximo é 2). Seus resultados foram registrados.`);
+                }
+
+                window.location.reload();
+            } catch (error) {
+                alert("Ocorreu um erro ao conectar com o Discord. Tente novamente.");
+                botao.disabled = false;
+                botao.innerText = "Enviar para a HYDRA";
+            }
+        });
+    </script>
+</body>
+</html>
